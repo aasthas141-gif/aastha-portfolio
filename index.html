@@ -18,8 +18,8 @@
 /* ===== Scenes: fixed background that crossfades; only the content scrolls ===== */
 .scenes{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
 .scenes.fx{z-index:-1}
-.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s 1.3s}
-.scene.on{opacity:1;visibility:visible;transition:opacity 1.3s ease}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.scene.on{visibility:visible}
 .sc-work{background:linear-gradient(180deg,#FDF5E8 0%,#FDF0DE 55%,#FDEBD7 100%)}
 .sc-mind{background:linear-gradient(180deg,#FDEEDB 0%,#F9EBEC 45%,#EFEBF5 100%)}
 .sc-about{background:linear-gradient(180deg,#EFEBF5 0%,#E8EFF4 55%,#E9F4F1 100%)}
@@ -851,13 +851,17 @@ document.addEventListener('click',function(ev){
 </script>
 <script>
 (function(){try{
-var sc=[].slice.call(document.querySelectorAll('#scenes .scene')),fx=[].slice.call(document.querySelectorAll('#scenes-fx .scene')),map={works:0,mindset:1,about:2,connect:3},cur=-1;
-function set(i){if(i===cur)return;cur=i;sc.forEach(function(e,n){e.classList.toggle('on',n===i)});fx.forEach(function(e,n){e.classList.toggle('on',n===i)})}
-if(!('IntersectionObserver' in window)){set(0);return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(map[e.target.id])})},{rootMargin:'-50% 0px -50% 0px'});
-Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
-var top=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(-1)})},{rootMargin:'-50% 0px -50% 0px'});
-var b=document.getElementById('butterfly'),c=document.querySelector('.clients');if(b)top.observe(b);if(c)top.observe(c);
+var all=[].slice.call(document.querySelectorAll('#scenes .scene,#scenes-fx .scene')),
+    sc=[].slice.call(document.querySelectorAll('#scenes .scene')),fx=[].slice.call(document.querySelectorAll('#scenes-fx .scene')),
+    ids=['works','mindset','about','connect'],secs=ids.map(function(i){return document.getElementById(i)}),t=0;
+function clamp(v){return v<0?0:v>1?1:v}
+function ease(v){return v*v*(3-2*v)}
+function update(){t=0;var vh=innerHeight;
+ secs.forEach(function(el,i){if(!el)return;
+  var top=el.getBoundingClientRect().top,p=ease(clamp((vh*.92-top)/(vh*.7)));if(i===3){var dh=document.documentElement.scrollHeight,pb=ease(clamp((scrollY+vh-(dh-vh*.5))/(vh*.5)));if(pb>p)p=pb}var on=p>.004;
+  [sc[i],fx[i]].forEach(function(e){if(!e)return;e.style.opacity=p;e.classList.toggle('on',on)})})}
+function req(){if(!t)t=requestAnimationFrame(update)}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);update();
 }catch(e){}})();
 </script>
 </body>
