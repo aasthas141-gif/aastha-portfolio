@@ -43,8 +43,8 @@
 .petal::before{content:"";position:absolute;inset:0;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#FFC3DA,#FF9EC4);opacity:.8;animation:sway var(--w,5s) ease-in-out infinite alternate}
 @keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,6vw),112vh,0)}}
 @keyframes sway{from{transform:translate3d(-14px,0,0) rotate(-25deg)}to{transform:translate3d(14px,0,0) rotate(40deg)}}
-.fly{left:0;top:0;width:34px;height:34px;animation:wander var(--t,40s) ease-in-out infinite;animation-delay:var(--d,0s)}
-.fly::before{content:"";position:absolute;inset:0;background:url(images/butterfly-wc.svg) center/contain no-repeat;animation:wing .45s ease-in-out infinite alternate}
+.fly{left:0;top:0;width:62px;height:36px;animation:wander var(--t,40s) ease-in-out infinite;animation-delay:var(--d,0s)}
+.fly::before{content:"";position:absolute;inset:0;background:url(images/butterfly-hero.webp) center/contain no-repeat;animation:wing .45s ease-in-out infinite alternate}
 @keyframes wing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
 @keyframes wander-r{0%{transform:translate3d(112vw,30vh,0) rotate(-6deg)}20%{transform:translate3d(86vw,52vh,0) rotate(8deg)}40%{transform:translate3d(58vw,34vh,0) rotate(-10deg)}60%{transform:translate3d(34vw,60vh,0) rotate(6deg)}80%{transform:translate3d(10vw,42vh,0) rotate(-8deg)}100%{transform:translate3d(-6vw,56vh,0) rotate(0)}}
 .fly-r{animation-name:wander-r}
