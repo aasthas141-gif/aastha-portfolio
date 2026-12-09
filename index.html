@@ -20,14 +20,14 @@
 .scenes.fx{z-index:-1}
 .scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s 1.3s}
 .scene.on{opacity:1;visibility:visible;transition:opacity 1.3s ease}
-.sc-work{background:linear-gradient(180deg,#FFF1DE 0%,#FFE6CC 55%,#FFDDBF 100%)}
-.sc-mind{background:linear-gradient(180deg,#FFE2C6 0%,#F8DDE6 45%,#E5DDF8 100%)}
-.sc-about{background:linear-gradient(180deg,#E5DDF8 0%,#D8E5F6 55%,#D9EEF1 100%)}
-.sc-connect{background:linear-gradient(180deg,#D9EEF1 0%,#E8F3DE 60%,#F1F6D9 100%)}
+.sc-work{background:linear-gradient(180deg,#FEF3E2 0%,#FEEAD4 55%,#FEE3C9 100%)}
+.sc-mind{background:linear-gradient(180deg,#FEE7CF 0%,#F8E3E8 45%,#E9E3F7 100%)}
+.sc-about{background:linear-gradient(180deg,#E9E3F7 0%,#DFE9F5 55%,#E0F0F1 100%)}
+.sc-connect{background:linear-gradient(180deg,#E0F0F1 0%,#ECF4E2 60%,#F3F7DE 100%)}
 .about .torn{display:none}
 .scene i,.scene b,.flock,.bird{position:absolute;display:block;will-change:transform,opacity}
 .scene:not(.on) *,.scene:not(.on) *::before{animation-play-state:paused!important}
-.sun{right:-6vw;top:-14vh;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.55),rgba(255,196,96,0));animation:pulse 9s ease-in-out infinite alternate}
+.sun{right:-6vw;top:-14vh;width:46vmax;height:46vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,96,.44),rgba(255,196,96,0));animation:pulse 9s ease-in-out infinite alternate}
 @keyframes pulse{from{transform:scale(.94);opacity:.85}to{transform:scale(1.06);opacity:1}}
 .cloud{height:9vh;width:24vw;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));left:var(--cx,10vw)}
 .flock{left:0;top:var(--y,18vh);width:210px;height:70px;animation:fly var(--t,34s) linear infinite;animation-delay:var(--d,-6s)}
@@ -44,7 +44,7 @@
 @keyframes fall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,6vw),112vh,0)}}
 @keyframes sway{from{transform:translate3d(-14px,0,0) rotate(-25deg)}to{transform:translate3d(14px,0,0) rotate(40deg)}}
 .fly{left:0;top:0;width:34px;height:34px;animation:wander var(--t,40s) ease-in-out infinite;animation-delay:var(--d,0s)}
-.fly::before{content:"";position:absolute;inset:0;background:url(favicon.svg) center/contain no-repeat;animation:wing .28s ease-in-out infinite alternate}
+.fly::before{content:"";position:absolute;inset:0;background:url(images/butterfly-wc.svg) center/contain no-repeat;animation:wing .28s ease-in-out infinite alternate}
 @keyframes wing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
 @keyframes wander{0%{transform:translate3d(-6vw,62vh,0) rotate(8deg)}20%{transform:translate3d(22vw,40vh,0) rotate(-6deg)}40%{transform:translate3d(46vw,58vh,0) rotate(10deg)}60%{transform:translate3d(68vw,32vh,0) rotate(-8deg)}80%{transform:translate3d(90vw,50vh,0) rotate(6deg)}100%{transform:translate3d(112vw,36vh,0) rotate(0)}}
 .seed{left:var(--x);bottom:-4vh;width:var(--s,6px);height:var(--s,6px);border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 8px 3px rgba(255,255,255,.7);animation:rise var(--t,26s) linear infinite;animation-delay:var(--d,0s)}
@@ -52,6 +52,7 @@
 @media (max-width:720px){.scene [data-x]{display:none}.cloud{width:44vw}.flock{width:120px}}
 @media (prefers-reduced-motion:reduce){.scene *,.scene *::before{animation:none!important}}
 html.lite .scene *,html.lite .scene *::before{animation:none!important}
+.scene::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .011' numOctaves='3' seed='6' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62  0 0 0 0 .50  0 0 0 0 .42  0 0 0 1.5 -.62'/%3E%3C/filter%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .36  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='520' height='520' filter='url%28%23w%29' opacity='.5'/%3E%3Crect width='520' height='520' filter='url%28%23g%29' opacity='.55'/%3E%3C/svg%3E");background-size:520px 520px;opacity:.34}
 </style>
 <style>
 /* Layout: one warm paper scroll, sections separated by torn-paper edges; illustration-led, light theme only by design */
